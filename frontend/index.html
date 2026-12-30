@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Prognosis AI | Research Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">✚ ClinicalAI</div>
+
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#coxph">CoxPH Analysis</a>
+        <a href="#lstm">LSTM Analysis</a>
+        <a href="#rag">Clinical RAG</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        Research Prototype<br>
+        Version 1.0
+    </div>
+</aside>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Clinical Prognosis AI</h1>
+            <p>Survival Analysis & Clinical Knowledge Research Platform</p>
+        </div>
+
+        <div class="status">
+            <span id="statusDot"></span>
+            <span id="systemStatus">Checking API...</span>
+        </div>
+    </header>
+
+    <section id="overview">
+
+        <div class="warning">
+            Research demonstration only. Not intended for clinical
+            diagnosis, treatment or patient-care decisions.
+        </div>
+
+        <h2>System Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>API Status</h3>
+                <h2 id="apiStatus">Checking</h2>
+                <p>FastAPI backend</p>
+            </div>
+
+            <div class="card">
+                <h3>CoxPH Model</h3>
+                <h2 id="coxStatus">Checking</h2>
+                <p>SUPPORT2 dataset</p>
+            </div>
+
+            <div class="card">
+                <h3>LSTM Model</h3>
+                <h2 id="lstmStatus">Checking</h2>
+                <p>MIMIC-IV Demo</p>
+            </div>
+
+            <div class="card">
+                <h3>RAG System</h3>
+                <h2 id="ragStatus">Checking</h2>
+                <p>Clinical guidelines</p>
+            </div>
+
+            <div class="card">
+                <h3>Compute Device</h3>
+                <h2 id="deviceStatus">Checking</h2>
+                <p>PyTorch runtime</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="coxph">
+
+        <h2>CoxPH Survival Analysis</h2>
+
+        <p class="description">
+            SUPPORT2 tabular survival model. Supply 90 preprocessed
+            features named x000 through x089.
+        </p>
+
+        <div class="panel">
+
+            <label>Patient Reference ID</label>
+            <input id="coxPatient" value="SUPPORT2_TEST_001">
+
+            <label>90-feature JSON input</label>
+            <textarea id="coxFeatures" rows="8"
+                placeholder='Paste {"x000": 0.1, ... "x089": 0.0}'></textarea>
+
+            <button onclick="runCoxPH()">Run CoxPH Prediction</button>
+
+            <p id="coxMessage" class="message"></p>
+
+            <div class="chart-container">
+                <canvas id="coxChart"></canvas>
+            </div>
+
+            <div id="coxResults"></div>
+
+        </div>
+
+    </section>
+
+    <section id="lstm">
+
+        <h2>LSTM Sequential Survival Analysis</h2>
+
+        <p class="description">
+            MIMIC-IV sequential model. Requires 24 hourly observations
+            with 14 features per observation.
+        </p>
+
+        <div class="panel">
+
+            <label>Patient Reference ID</label>
+            <input id="lstmPatient" value="MIMIC_TEST_001">
+
+            <label>24 × 14 sequence JSON</label>
+            <textarea id="lstmSequence" rows="8"
+                placeholder="Paste a JSON array containing 24 rows and 14 values per row"></textarea>
+
+            <button onclick="runLSTM()">Run LSTM Prediction</button>
+
+            <p id="lstmMessage" class="message"></p>
+
+            <div class="chart-container">
+                <canvas id="lstmChart"></canvas>
+            </div>
+
+            <div id="lstmResults"></div>
+
+        </div>
+
+    </section>
+
+    <section id="rag">
+
+        <h2>Clinical Knowledge Assistant</h2>
+
+        <p class="description">
+            Hybrid retrieval of clinical guideline passages with citations.
+        </p>
+
+        <div class="panel">
+
+            <label>Patient Reference ID</label>
+            <input id="ragPatient" value="DEMO_001">
+
+            <label>Clinical Question</label>
+            <textarea id="ragQuestion" rows="3">What do the 2026 guidelines say about sepsis screening and early recognition?</textarea>
+
+            <label>Patient Factors (JSON)</label>
+            <textarea id="ragFactors" rows="4">{
+  "heart_rate": "108 bpm",
+  "respiratory_rate": "24 breaths/min",
+  "temperature": "38.5 C",
+  "spo2": "94%"
+}</textarea>
+
+            <button onclick="runRAG()">Retrieve Clinical Evidence</button>
+
+            <p id="ragMessage" class="message"></p>
+
+            <div id="ragResults"></div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Clinical Prognosis AI Research Project |
+        CoxPH + LSTM + Hybrid RAG
+        <br>
+        Research use only. Not clinically validated.
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Raw datasets - do not upload
+data/raw/*
+!data/raw/**/
+
+# Trained model checkpoints
+models/**/*.pkl
+models/**/*.pt
+models/**/*.pth
+models/**/*.safetensors
+
+# Generated files
+.ipynb_checkpoints/
+
+# Exclude all raw datasets and clinical source documents
+data/raw/**
+!data/raw/**/
+
+# Exclude processed patient-level datasets
+data/processed/**
+!data/processed/**/
+!data/processed/.gitkeep
+
+# Exclude patient-level predictions
+data/predictions/**
+!data/predictions/**/
+!data/predictions/.gitkeep
+
+# Exclude generated RAG index
+models/rag/*.faiss

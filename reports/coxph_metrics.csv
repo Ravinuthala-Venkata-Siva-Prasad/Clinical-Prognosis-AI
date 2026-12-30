@@ -1,0 +1,3 @@
+split,metric,value
+validation,c_index,0.8215621789294124
+test,c_index,0.8284933745812049

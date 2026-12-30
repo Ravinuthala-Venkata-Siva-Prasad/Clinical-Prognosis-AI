@@ -1,0 +1,7 @@
+{
+  "test_c_index_exploratory": 0.6296296296296297,
+  "test_n": 17,
+  "test_events": 3,
+  "device": "cuda",
+  "note": "Small MIMIC-IV Demo cohort; exploratory only."
+}
