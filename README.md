@@ -1,134 +1,114 @@
 # Clinical Prognosis AI
 
-A research prototype for survival analysis and clinical-context retrieval using SUPPORT2 and MIMIC-IV Clinical Database Demo data. The project combines a static Cox proportional-hazards baseline, an exploratory sequential LSTM model, hybrid clinical-document retrieval, and a FastAPI dashboard.
+A research prototype that combines **survival analysis**, **sequential deep learning**, and **hybrid clinical retrieval-augmented generation (RAG)** in a web dashboard. The project includes a static Cox proportional-hazards (CoxPH) baseline trained on SUPPORT2, an exploratory LSTM survival model built from MIMIC-IV Demo ICU observations, and a citation-grounded clinical guideline retrieval pipeline.
 
-> **Research use only.** This project is not intended for diagnosis, treatment, clinical decision-making, or deployment in patient care. The models are not clinically validated.
+> **Research use only.** This project is not intended for diagnosis, treatment, triage, or real-world patient-care decisions. The models and outputs are experimental and are not clinically validated.
 
-## Project overview
+## Dashboard screenshots
 
-The system contains three main components:
+The following images are **actual screenshots extracted from the project's dashboard screen recording**. They are included to show the implemented interface, not illustrative mockups.
 
-1. **Static survival baseline — CoxPH**
-   - Trained on the SUPPORT2 dataset.
-   - Uses preprocessed tabular features.
-   - Produces relative-risk scores and survival/event-risk estimates at selected day-based horizons.
-2. **Sequential survival model — LSTM**
-   - Uses the first 24 hours of available MIMIC-IV Demo ICU observations.
-   - Predicts a discrete-time event-risk curve.
-   - Exploratory only: the demonstration cohort is small and contains very few events.
-3. **Hybrid clinical RAG**
-   - Indexes clinical guideline text.
-   - Combines dense FAISS retrieval and BM25 lexical retrieval.
-   - Uses Reciprocal Rank Fusion (RRF) and a cross-encoder reranker.
-   - Returns retrieved evidence with source references for a clinical-context explanation.
+### Dashboard overview
 
-A FastAPI service exposes the model and RAG functions. A lightweight HTML/CSS/JavaScript dashboard calls the API.
+![Clinical Prognosis AI dashboard overview](docs/images/dashboard-overview.png)
 
-## Architecture
+### CoxPH survival prediction
 
-```text
-                 +---------------------------+
-                 |       HTML Dashboard      |
-                 |   frontend/index.html     |
-                 +-------------+-------------+
-                               |
-                               v
-                 +---------------------------+
-                 |        FastAPI API        |
-                 |       src/api/main.py     |
-                 +------+----------+---------+
-                        |          |
-             +----------+          +----------------+
-             |                                      |
-             v                                      v
-   +-------------------+                  +-------------------+
-   |    CoxPH model    |                  |    LSTM model     |
-   |     SUPPORT2      |                  |  MIMIC-IV Demo    |
-   +-------------------+                  +-------------------+
+![CoxPH prediction and survival risk chart](docs/images/coxph-prediction.png)
 
-                        +-------------------------+
-                        |      Clinical RAG       |
-                        | FAISS + BM25 + RRF      |
-                        | Cross-encoder reranker  |
-                        +------------+------------+
-                                     |
-                                     v
-                        +-------------------------+
-                        | Clinical guideline text |
-                        | and retrieved citations |
-                        +-------------------------+
-```
+### Sequential LSTM analysis
 
-## Repository structure
+![LSTM sequential survival analysis](docs/images/lstm-analysis.png)
+
+### Clinical RAG query
+
+![Clinical RAG query interface](docs/images/rag-query.png)
+
+### Retrieved clinical evidence and citations
+
+![Clinical RAG evidence and citations](docs/images/rag-evidence.png)
+
+## Project highlights
+
+- **Static survival baseline:** CoxPH model trained using preprocessed SUPPORT2 tabular data.
+- **Sequential survival model:** PyTorch LSTM using 24-hour ICU vital-sign sequences constructed from MIMIC-IV Demo.
+- **Hybrid clinical RAG:** Dense retrieval with FAISS, lexical retrieval with BM25, Reciprocal Rank Fusion (RRF), and cross-encoder reranking.
+- **Evidence-grounded explanations:** Retrieved clinical guideline passages are returned with source references and citations.
+- **API service:** FastAPI endpoints for CoxPH prediction, LSTM prediction, and clinical evidence retrieval.
+- **Web dashboard:** HTML, CSS, and JavaScript frontend.
+- **Containerization:** Dockerfile and Docker Compose configuration for local deployment.
+
+## System architecture
 
 ```text
-clinical-prognosis-ai-full/
-├── data/
-│   ├── raw/
-│   │   ├── support2/
-│   │   ├── mimic-iv-demo/
-│   │   └── clinical_documents/
-│   ├── processed/
-│   │   ├── support2/
-│   │   ├── mimic_hourly_vitals.csv
-│   │   ├── mimic_lstm_landmark.npz
-│   │   └── mimic_lstm_metadata.csv
-│   └── predictions/
-│       ├── coxph_test_predictions.csv
-│       ├── lstm_test_predictions.csv
-│       ├── coxph_dashboard_sample.json
-│       └── lstm_dashboard_sample.json
-├── docs/
-│   └── DATA_DICTIONARY.md
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-├── models/
-│   ├── coxph/
-│   ├── lstm/
-│   └── rag/
-├── reports/
-│   ├── coxph_metrics.csv
-│   ├── lstm_metrics.json
-│   └── support2_profile.json
-├── scripts/
-│   └── export_dashboard_samples.py
-├── src/
-│   ├── api/
-│   ├── data/
-│   ├── rag/
-│   └── survival/
-├── tests/
-│   └── test_project.py
-├── .dockerignore
-├── docker-compose.yml
-├── Dockerfile
-├── requirements.txt
-└── README.md
+                       +-----------------------------+
+                       |       Web Dashboard         |
+                       |     HTML / CSS / JavaScript |
+                       +--------------+--------------+
+                                      |
+                                      v
+                       +-----------------------------+
+                       |           FastAPI           |
+                       |       API / Inference       |
+                       +-------+-----------+---------+
+                               |           |
+                 +-------------+           +----------------+
+                 |                                          |
+                 v                                          v
+       +--------------------+                    +--------------------+
+       |  CoxPH Survival    |                    | LSTM Survival      |
+       |  SUPPORT2 features |                    | 24-hour ICU data   |
+       +--------------------+                    +--------------------+
+
+                       +-----------------------------+
+                       |       Hybrid Clinical RAG   |
+                       | FAISS + BM25 + RRF +        |
+                       | Cross-encoder reranking     |
+                       +--------------+--------------+
+                                      |
+                                      v
+                       +-----------------------------+
+                       | Clinical guideline passages |
+                       | with source citations       |
+                       +-----------------------------+
 ```
 
-## Datasets
+## Models and recorded results
+
+| Model | Dataset / cohort | Validation C-index | Test C-index |
+|---|---|---:|---:|
+| CoxPH | SUPPORT2 | 0.8216 | 0.8285 |
+| LSTM | MIMIC-IV Demo landmark cohort | — | 0.6296 |
+
+### How to interpret these results
+
+- The CoxPH model is the static tabular survival baseline.
+- The LSTM model is exploratory and was trained on a small MIMIC-IV Demo landmark cohort with only 14 observed events in the constructed cohort.
+- The two C-index values are **not a direct head-to-head comparison**: the models use different datasets, populations, and outcome constructions.
+- The LSTM result may be unstable because of the small cohort and low event count.
+- These results do not establish clinical utility, calibration, or generalizability.
+
+The repository does not claim that the full multimodal survival-plus-RAG ablation or all assignment metrics have been completed. Additional metrics such as time-dependent C-index, integrated Brier score (IBS), AUROC at 24/48 hours, citation-faithfulness precision, and end-to-end latency should only be reported after they have been computed under a documented evaluation protocol.
+
+## Data sources
 
 ### SUPPORT2
 
-The SUPPORT2 dataset is used for the static CoxPH baseline. The raw CSV is expected at:
+SUPPORT2 is used for the static CoxPH baseline. Place the raw dataset at:
 
 ```text
 data/raw/support2/support2.csv
 ```
 
-The processed train, validation, and test splits are stored under:
+The preprocessing pipeline creates train, validation, and test splits under `data/processed/support2/`.
 
-```text
-data/processed/support2/
-```
+**Time unit:** SUPPORT2 `d.time` is measured in days. The CoxPH prediction horizons are therefore day-based, not hour-based.
 
-**Important:** SUPPORT2 `d.time` is measured in days. CoxPH prediction horizons are therefore day-based, not hour-based. Leakage-sensitive fields such as `hospdead`, `surv2m`, `surv6m`, `prg2m`, `prg6m`, `slos`, and `dnrday` were excluded from the model features.
+Leakage-sensitive fields including `hospdead`, `surv2m`, `surv6m`, `prg2m`, `prg6m`, `slos`, and `dnrday` are excluded from the model features.
 
 ### MIMIC-IV Clinical Database Demo
 
-The sequential model uses the MIMIC-IV Demo files, including ICU stays and chart events. The raw data is expected under:
+The sequential LSTM workflow uses the MIMIC-IV Demo hospital and ICU tables, including ICU stays and chart events. The expected raw directory layout is:
 
 ```text
 data/raw/mimic-iv-demo/
@@ -141,78 +121,128 @@ data/raw/mimic-iv-demo/
     └── d_items.csv.gz
 ```
 
-The extracted hourly vital-sign dataset and landmark sequences are saved under `data/processed/`.
+The project extracts hourly vital-sign observations and constructs 24-hour landmark sequences.
 
-The MIMIC-IV Demo is a small demonstration dataset, not the full MIMIC-IV database. It does not contain the free-text clinical notes needed for a notes-based RAG evaluation. The RAG corpus in this project is separate clinical guideline text.
+**Dataset limitation:** MIMIC-IV Demo is a small demonstration cohort, not the full MIMIC-IV database. It does not include the free-text clinical notes needed for a notes-based RAG evaluation. The RAG corpus used here is a separate collection of clinical guideline text.
 
 ### Clinical guideline corpus
 
-The RAG index is built from text files under:
+Place permitted clinical guideline text files under:
 
 ```text
 data/raw/clinical_documents/
 ```
 
-The corpus includes the provided clinical guideline document and supporting project text files. Ensure that you have the right to use and redistribute any source documents before publishing them. Do not commit restricted or licensed source material to a public repository unless its terms explicitly permit redistribution.
+The RAG pipeline chunks and indexes the available `.txt` files. Check the source document's license and redistribution conditions before publishing source material. Do not commit restricted or licensed documents to a public repository unless redistribution is explicitly permitted.
 
-## Model results
+## Hybrid RAG pipeline
 
-The following are the results recorded from the current project runs:
+The retrieval workflow consists of:
 
-| Model | Dataset / cohort | Validation C-index | Test C-index |
-|---|---|---:|---:|
-| CoxPH | SUPPORT2 | 0.8216 | 0.8285 |
-| LSTM | MIMIC-IV Demo landmark cohort | — | 0.6296 |
+1. **Dense retrieval:** Sentence-transformer embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
+2. **Vector search:** FAISS similarity search.
+3. **Lexical retrieval:** BM25.
+4. **Rank fusion:** Reciprocal Rank Fusion (RRF) combines retrieval rankings.
+5. **Reranking:** A cross-encoder reranks candidate passages.
+6. **Evidence output:** Relevant passages are returned with source and page references for citation-grounded explanations.
 
-### Interpretation and limitations
-
-- The CoxPH model is the static tabular baseline.
-- The LSTM result is exploratory and based on a small MIMIC-IV Demo landmark cohort with only 14 observed events in the constructed cohort.
-- These C-index values must **not** be interpreted as a direct model comparison because the models use different datasets, populations, and outcome constructions.
-- The current results do not establish clinical utility, calibration, or generalizability.
-- Do not describe the LSTM as clinically validated.
-
-## Hybrid clinical RAG
-
-The retrieval pipeline uses:
-
-1. Dense embeddings with `sentence-transformers/all-MiniLM-L6-v2`.
-2. FAISS for vector similarity search.
-3. BM25 for lexical retrieval.
-4. Reciprocal Rank Fusion to combine candidate rankings.
-5. A cross-encoder to rerank retrieved passages.
-6. Evidence-grounded explanation output with source references.
-
-The cross-encoder score is a relevance score, not a probability. The current explanation generation is template-based and retrieval-grounded; it should not be described as a validated clinical reasoning system. Any confidence or abstention threshold is heuristic unless separately calibrated and evaluated.
+The current explanation generation is template-based and retrieval-grounded; it is not a validated clinical reasoning system. Cross-encoder scores are relevance scores, not probabilities. Any configured relevance/abstention threshold is heuristic unless separately calibrated and evaluated.
 
 ## Technology stack
 
-- Python 3.10
-- PyTorch
-- pandas, NumPy, scikit-learn
-- lifelines and pycox
-- FAISS and BM25
-- sentence-transformers
-- FastAPI and Pydantic
-- HTML, CSS, JavaScript
-- Docker and Docker Compose
-- Pytest
+- **Language:** Python 3.10
+- **Machine learning:** PyTorch, scikit-learn
+- **Survival analysis:** lifelines, pycox, torchtuples
+- **Data processing:** NumPy, pandas, SciPy
+- **Retrieval:** FAISS, BM25, sentence-transformers
+- **API:** FastAPI, Pydantic, Uvicorn
+- **Frontend:** HTML, CSS, JavaScript
+- **Deployment:** Docker, Docker Compose
+- **Testing:** Pytest
 
-## Run locally
+## Repository structure
 
-Activate the project virtual environment:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
+```text
+Clinical-Prognosis-AI/
+├── data/
+│   ├── raw/                   # Local datasets and source documents (not committed)
+│   ├── processed/             # Generated patient-level data (not committed)
+│   └── predictions/           # Generated patient-level predictions (not committed)
+├── docs/
+│   ├── images/                # Actual dashboard screenshots from the screen recording
+│   └── DATA_DICTIONARY.md
+├── frontend/
+│   ├── app.js
+│   ├── index.html
+│   └── style.css
+├── models/
+│   ├── coxph/                 # Local trained artifacts (not committed)
+│   ├── lstm/                  # Local trained artifacts (not committed)
+│   └── rag/                   # Local retrieval index (not committed)
+├── reports/
+│   ├── coxph_metrics.csv
+│   ├── lstm_metrics.json
+│   ├── support2_profile.json
+│   └── README.md
+├── scripts/
+│   └── export_dashboard_samples.py
+├── src/
+│   ├── api/
+│   ├── data/
+│   ├── rag/
+│   └── survival/
+├── tests/
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
 ```
 
-Start the API from the project root:
+## Setup
+
+Use Python 3.10. From PowerShell in the repository root:
+
+```powershell
+uv venv --python 3.10
+.\.venv\Scripts\Activate.ps1
+uv pip install -r requirements.txt
+```
+
+If you intend to train locally with a supported NVIDIA CUDA environment, install the matching PyTorch build for your CUDA setup. The exact command depends on the PyTorch/CUDA version available on your machine. Verify the installation:
+
+```powershell
+python -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+```
+
+## Data preparation and training
+
+The raw datasets are not included in this public repository. Obtain them from their authorized sources and place them in the expected local paths described above.
+
+The project scripts include:
+
+```powershell
+python src/data/profile_support2.py
+python src/data/preprocess_support2.py
+python src/data/extract_mimic_vitals.py
+python src/data/build_mimic_landmark.py
+python src/survival/train_coxph.py
+python src/survival/train_lstm.py
+python src/rag/build_index.py
+```
+
+Run the scripts from the repository root. Check each script's arguments and required input files before running it. Training and index-building steps generate local artifacts under `data/processed/` and `models/`.
+
+## Run the API and dashboard locally
+
+The API expects the locally generated or otherwise obtained model and RAG artifacts to be present. Because those artifacts are excluded from this repository, a fresh clone is not immediately inference-ready until the required artifacts have been recreated.
+
+Start the API from the repository root:
 
 ```powershell
 uvicorn src.api.main:app --reload
 ```
 
-In a second PowerShell terminal, start the frontend:
+In a second terminal, serve the frontend:
 
 ```powershell
 python -m http.server 5500 --directory frontend
@@ -238,21 +268,16 @@ http://127.0.0.1:8000/health
 
 ## Run with Docker Compose
 
-Build and start the API and frontend containers:
+After creating or obtaining the model and RAG artifacts expected by the API, build and start the containers:
 
 ```powershell
 docker compose up -d --build
 ```
 
-Check container status:
+Check services and logs:
 
 ```powershell
 docker compose ps
-```
-
-Check API logs:
-
-```powershell
 docker compose logs --tail=100 api
 ```
 
@@ -268,59 +293,38 @@ Stop the containers:
 docker compose down
 ```
 
-The Docker image currently runs the API on CPU. Local model training may use the NVIDIA GPU when the host PyTorch/CUDA environment is configured correctly.
+The configured Docker API image runs on CPU. Local training may use a GPU when the host PyTorch and CUDA environment is correctly configured.
 
 ## API endpoints
 
-The API currently exposes the following functions:
-
 | Endpoint | Purpose |
 |---|---|
-| `GET /health` | API and model availability |
-| `POST /predict/coxph` | CoxPH prediction from 90 processed numerical features |
-| `POST /predict/lstm` | Sequential prediction from a 24 × 14 input sequence |
-| `POST /clinical/explain` | Retrieve clinical evidence and generate a grounded explanation |
+| `GET /health` | Reports API and model availability |
+| `POST /predict/coxph` | CoxPH prediction using 90 processed numerical features |
+| `POST /predict/lstm` | Sequential prediction using a 24 × 14 input sequence |
+| `POST /clinical/explain` | Retrieves clinical evidence and generates a grounded explanation |
 
 Use the interactive API documentation at `/docs` for the exact request schemas.
 
-### CoxPH request shape
-
-The CoxPH request contains a `patient_id` and a `features` dictionary with exactly 90 numerical feature values named `x000` through `x089`. The following is only a shortened illustration, not a complete valid payload:
-
-```json
-{
-  "patient_id": "SUPPORT2-TEST-001",
-  "features": {
-    "x000": 0.0,
-    "x001": 0.0
-  }
-}
-```
-
-### LSTM request shape
-
-The LSTM request contains a `patient_id` and a sequence with exactly 24 time steps and 14 values per time step. See `data/predictions/lstm_dashboard_sample.json` for the generated sample payload.
-
-### Clinical explanation request shape
-
-The clinical explanation request contains a `patient_id`, a `risk_factors` dictionary, and a `clinical_question`. See the API schema in `/docs` for the exact fields.
-
 ## Tests
 
-Run the current test suite:
+Run the current automated tests:
 
 ```powershell
 pytest -q
 ```
 
-The current automated tests check basic project structure and the presence/shape of the processed LSTM landmark arrays. They do not validate clinical performance, calibration, fairness, safety, or clinical suitability.
+The current tests check basic project structure and the presence/shape of the processed LSTM landmark arrays. They do not validate clinical performance, calibration, fairness, safety, or clinical suitability.
 
-## Reproducibility and evaluation gaps
+## Limitations and responsible use
 
-The current repository contains CoxPH and LSTM test prediction files and recorded C-index metrics. The assignment's broader evaluation plan may additionally require time-dependent C-index, integrated Brier score (IBS), AUROC at 24 and 48 hours, RAG citation-faithfulness precision, end-to-end latency, and ablation comparisons.
+- This is a research prototype, not a medical device.
+- SUPPORT2 and MIMIC-IV Demo represent different cohorts and outcome definitions.
+- The MIMIC-IV Demo cohort is small, and the LSTM has a low event count.
+- The Demo dataset does not provide the free-text notes required for a MIMIC-note RAG experiment.
+- The RAG evidence comes from a separate clinical guideline corpus.
+- Retrieval relevance scores and heuristic thresholds are not calibrated clinical probabilities.
+- A fresh clone requires locally prepared datasets and model/index artifacts before all inference endpoints can operate.
+- No unreported benchmark, ablation, or patient-case result should be inferred from the current metrics.
 
-Do not report those additional metrics as completed unless they have actually been calculated using a clearly defined evaluation protocol. A complete multimodal survival-plus-RAG ablation has not been established by the results listed above. Likewise, do not fabricate patient cases or benchmark values.
-
-## Responsible use
-
-This repository is an academic/research prototype. It is not a medical device and must not be used to diagnose, triage, recommend treatment, or make decisions about real patients. Model outputs are experimental estimates and may be inaccurate or poorly calibrated. Clinical deployment would require independent validation, appropriate governance, privacy/security review, and assessment by qualified clinical and regulatory experts.
+Do not use the system to diagnose, triage, recommend treatment, or make decisions about real patients. Any future clinical use would require independent external validation, appropriate clinical governance, privacy and security review, and relevant regulatory assessment.
