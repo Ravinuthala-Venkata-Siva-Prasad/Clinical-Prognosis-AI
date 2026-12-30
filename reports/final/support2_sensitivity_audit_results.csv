@@ -1,0 +1,4 @@
+variant,excluded_extra_features,feature_count,validation_c_index,test_c_index,test_n,test_events,auroc_30d,known_n_30d,events_by_30d,auroc_90d,known_n_90d,events_by_90d,auroc_180d,known_n_180d,events_by_180d,auroc_365d,known_n_365d,events_by_365d
+current_features,none,90,0.821562,0.828493,1366,930,0.956114,1366,377,0.955824,1366,531,0.909075,1366,633,0.88053,1360,749
+exclude_sfdm2,sfdm2,85,0.794709,0.79912,1366,930,0.917018,1366,377,0.895269,1366,531,0.869771,1366,633,0.85465,1360,749
+exclude_sfdm2_and_dnr,"sfdm2,dnr",82,0.763529,0.758041,1366,930,0.870418,1366,377,0.832417,1366,531,0.81298,1366,633,0.803865,1360,749

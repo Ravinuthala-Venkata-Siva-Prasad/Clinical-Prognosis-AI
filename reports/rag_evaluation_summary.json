@@ -1,0 +1,80 @@
+{
+  "total_queries": 5,
+  "successful_queries": 5,
+  "abstentions": 0,
+  "mean_retrieval_latency_ms": 1072.09,
+  "mean_end_to_end_latency_ms": 978.74,
+  "total_citations": 15,
+  "queries_with_citations": 5,
+  "traceable_citation_queries": 5,
+  "citation_faithfulness_precision": "Pending manual evidence-support annotation",
+  "methodology_note": "Citation traceability verifies that returned citations match retrieved evidence. It does not establish semantic faithfulness. Manual evidence-support review is required.",
+  "generation_method": "Template-based, not LLM-generated",
+  "results": [
+    {
+      "case_id": "RAG_001",
+      "question": "What do the 2026 guidelines say about sepsis screening and early recognition?",
+      "status": "SUCCESS",
+      "retrieval_latency_ms": 1477.0,
+      "end_to_end_latency_ms": 1100.24,
+      "retrieved_passages": 3,
+      "evidence_passages_returned": 3,
+      "citation_count": 3,
+      "citation_present": true,
+      "citation_traceable": true,
+      "manual_support_annotation": "PENDING"
+    },
+    {
+      "case_id": "RAG_002",
+      "question": "What clinical screening tools are recommended for identifying sepsis?",
+      "status": "SUCCESS",
+      "retrieval_latency_ms": 964.72,
+      "end_to_end_latency_ms": 937.94,
+      "retrieved_passages": 3,
+      "evidence_passages_returned": 3,
+      "citation_count": 3,
+      "citation_present": true,
+      "citation_traceable": true,
+      "manual_support_annotation": "PENDING"
+    },
+    {
+      "case_id": "RAG_003",
+      "question": "What is the role of early warning scores in sepsis detection?",
+      "status": "SUCCESS",
+      "retrieval_latency_ms": 1056.39,
+      "end_to_end_latency_ms": 1020.7,
+      "retrieved_passages": 3,
+      "evidence_passages_returned": 3,
+      "citation_count": 3,
+      "citation_present": true,
+      "citation_traceable": true,
+      "manual_support_annotation": "PENDING"
+    },
+    {
+      "case_id": "RAG_004",
+      "question": "What are the recommendations for sepsis huddle protocols?",
+      "status": "SUCCESS",
+      "retrieval_latency_ms": 989.97,
+      "end_to_end_latency_ms": 965.59,
+      "retrieved_passages": 3,
+      "evidence_passages_returned": 3,
+      "citation_count": 3,
+      "citation_present": true,
+      "citation_traceable": true,
+      "manual_support_annotation": "PENDING"
+    },
+    {
+      "case_id": "RAG_005",
+      "question": "What patient monitoring factors are relevant in critically ill patients?",
+      "status": "SUCCESS",
+      "retrieval_latency_ms": 872.39,
+      "end_to_end_latency_ms": 869.23,
+      "retrieved_passages": 3,
+      "evidence_passages_returned": 3,
+      "citation_count": 3,
+      "citation_present": true,
+      "citation_traceable": true,
+      "manual_support_annotation": "PENDING"
+    }
+  ]
+}

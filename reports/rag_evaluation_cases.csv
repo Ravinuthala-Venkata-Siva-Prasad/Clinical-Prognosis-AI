@@ -1,0 +1,6 @@
+case_id,question,status,retrieval_latency_ms,end_to_end_latency_ms,retrieved_passages,evidence_passages_returned,citation_count,citation_present,citation_traceable,manual_support_annotation
+RAG_001,What do the 2026 guidelines say about sepsis screening and early recognition?,SUCCESS,1477.0,1100.24,3,3,3,True,True,PENDING
+RAG_002,What clinical screening tools are recommended for identifying sepsis?,SUCCESS,964.72,937.94,3,3,3,True,True,PENDING
+RAG_003,What is the role of early warning scores in sepsis detection?,SUCCESS,1056.39,1020.7,3,3,3,True,True,PENDING
+RAG_004,What are the recommendations for sepsis huddle protocols?,SUCCESS,989.97,965.59,3,3,3,True,True,PENDING
+RAG_005,What patient monitoring factors are relevant in critically ill patients?,SUCCESS,872.39,869.23,3,3,3,True,True,PENDING

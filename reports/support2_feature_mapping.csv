@@ -1,0 +1,91 @@
+model_feature,original_feature
+x000,age
+x001,edu
+x002,scoma
+x003,charges
+x004,totcst
+x005,totmcst
+x006,avtisst
+x007,sps
+x008,aps
+x009,hday
+x010,meanbp
+x011,wblc
+x012,hrt
+x013,resp
+x014,temp
+x015,pafi
+x016,alb
+x017,bili
+x018,crea
+x019,sod
+x020,ph
+x021,glucose
+x022,bun
+x023,urine
+x024,adlp
+x025,adls
+x026,adlsc
+x027,missingindicator_edu
+x028,missingindicator_charges
+x029,missingindicator_totcst
+x030,missingindicator_totmcst
+x031,missingindicator_avtisst
+x032,missingindicator_wblc
+x033,missingindicator_pafi
+x034,missingindicator_alb
+x035,missingindicator_bili
+x036,missingindicator_crea
+x037,missingindicator_ph
+x038,missingindicator_glucose
+x039,missingindicator_bun
+x040,missingindicator_urine
+x041,missingindicator_adlp
+x042,missingindicator_adls
+x043,sex_female
+x044,sex_male
+x045,dzgroup_ARF/MOSF w/Sepsis
+x046,dzgroup_CHF
+x047,dzgroup_COPD
+x048,dzgroup_Cirrhosis
+x049,dzgroup_Colon Cancer
+x050,dzgroup_Coma
+x051,dzgroup_Lung Cancer
+x052,dzgroup_MOSF w/Malig
+x053,dzclass_ARF/MOSF
+x054,dzclass_COPD/CHF/Cirrhosis
+x055,dzclass_Cancer
+x056,dzclass_Coma
+x057,num.co_0
+x058,num.co_1
+x059,num.co_2
+x060,num.co_3
+x061,num.co_4
+x062,num.co_5
+x063,num.co_6
+x064,num.co_7
+x065,num.co_8
+x066,income_$11-$25k
+x067,income_$25-$50k
+x068,income_>$50k
+x069,income_under $11k
+x070,race_asian
+x071,race_black
+x072,race_hispanic
+x073,race_other
+x074,race_white
+x075,diabetes_0
+x076,diabetes_1
+x077,dementia_0
+x078,dementia_1
+x079,ca_metastatic
+x080,ca_no
+x081,ca_yes
+x082,dnr_dnr after sadm
+x083,dnr_dnr before sadm
+x084,dnr_no dnr
+x085,sfdm2_<2 mo. follow-up
+x086,sfdm2_Coma or Intub
+x087,sfdm2_SIP>=30
+x088,sfdm2_adl>=4 (>=5 if sur)
+x089,sfdm2_no(M2 and SIP pres)

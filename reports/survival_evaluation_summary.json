@@ -1,0 +1,94 @@
+{
+  "CoxPH_SUPPORT2": {
+    "test_samples": 1366,
+    "test_events": 930,
+    "test_c_index": 0.8284933745812049
+  },
+  "LSTM_MIMIC_IV_DEMO": {
+    "test_samples": 17,
+    "test_events": 3,
+    "test_c_index": 0.6296296296296297,
+    "limitation": "Only 17 test samples and 3 events."
+  },
+  "methodology": {
+    "AUROC": "Calculated only when both outcome classes are present.",
+    "Brier_score": "Complete-case horizon Brier score; not IPCW-adjusted.",
+    "IBS": "Not calculated because censoring-adjusted integration is not implemented.",
+    "LSTM": "24h and 48h risks interpolated under a constant-hazard assumption.",
+    "comparison": "CoxPH and LSTM use different datasets and outcomes."
+  },
+  "horizon_results": [
+    {
+      "model": "CoxPH_SUPPORT2",
+      "horizon": "30 days",
+      "total_samples": 1366,
+      "evaluated_samples": 1366,
+      "events_by_horizon": 377,
+      "event_free_at_horizon": 989,
+      "excluded_early_censored": 0,
+      "AUROC": 0.9561140717655484,
+      "Brier_score_complete_case": 0.08235696144405619,
+      "prediction_method": "Observed horizon prediction"
+    },
+    {
+      "model": "CoxPH_SUPPORT2",
+      "horizon": "90 days",
+      "total_samples": 1366,
+      "evaluated_samples": 1366,
+      "events_by_horizon": 531,
+      "event_free_at_horizon": 835,
+      "excluded_early_censored": 0,
+      "AUROC": 0.9558239453296795,
+      "Brier_score_complete_case": 0.08546815921757893,
+      "prediction_method": "Observed horizon prediction"
+    },
+    {
+      "model": "CoxPH_SUPPORT2",
+      "horizon": "180 days",
+      "total_samples": 1366,
+      "evaluated_samples": 1366,
+      "events_by_horizon": 633,
+      "event_free_at_horizon": 733,
+      "excluded_early_censored": 0,
+      "AUROC": 0.9090754306675374,
+      "Brier_score_complete_case": 0.11912706992245566,
+      "prediction_method": "Observed horizon prediction"
+    },
+    {
+      "model": "CoxPH_SUPPORT2",
+      "horizon": "365 days",
+      "total_samples": 1366,
+      "evaluated_samples": 1360,
+      "events_by_horizon": 749,
+      "event_free_at_horizon": 611,
+      "excluded_early_censored": 6,
+      "AUROC": 0.8805302869729196,
+      "Brier_score_complete_case": 0.14061297972284434,
+      "prediction_method": "Observed horizon prediction"
+    },
+    {
+      "model": "LSTM_MIMIC_IV_DEMO",
+      "horizon": "24 hours",
+      "total_samples": 17,
+      "evaluated_samples": 17,
+      "events_by_horizon": 0,
+      "event_free_at_horizon": 17,
+      "excluded_early_censored": 0,
+      "AUROC": null,
+      "Brier_score_complete_case": 2.9317872868718054e-05,
+      "prediction_method": "Interpolated from first bin assuming constant hazard"
+    },
+    {
+      "model": "LSTM_MIMIC_IV_DEMO",
+      "horizon": "48 hours",
+      "total_samples": 17,
+      "evaluated_samples": 15,
+      "events_by_horizon": 0,
+      "event_free_at_horizon": 15,
+      "excluded_early_censored": 2,
+      "AUROC": null,
+      "Brier_score_complete_case": 0.00011738035400252246,
+      "prediction_method": "Interpolated from first bin assuming constant hazard"
+    }
+  ]
+}

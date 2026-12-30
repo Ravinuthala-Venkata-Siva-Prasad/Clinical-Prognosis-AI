@@ -1,0 +1,7 @@
+model,horizon,total_samples,evaluated_samples,events_by_horizon,event_free_at_horizon,excluded_early_censored,AUROC,Brier_score_complete_case,prediction_method
+CoxPH_SUPPORT2,30 days,1366,1366,377,989,0,0.9561140717655484,0.08235696144405619,Observed horizon prediction
+CoxPH_SUPPORT2,90 days,1366,1366,531,835,0,0.9558239453296795,0.08546815921757893,Observed horizon prediction
+CoxPH_SUPPORT2,180 days,1366,1366,633,733,0,0.9090754306675374,0.11912706992245566,Observed horizon prediction
+CoxPH_SUPPORT2,365 days,1366,1360,749,611,6,0.8805302869729196,0.14061297972284434,Observed horizon prediction
+LSTM_MIMIC_IV_DEMO,24 hours,17,17,0,17,0,,2.9317872868718054e-05,Interpolated from first bin assuming constant hazard
+LSTM_MIMIC_IV_DEMO,48 hours,17,15,0,15,2,,0.00011738035400252246,Interpolated from first bin assuming constant hazard

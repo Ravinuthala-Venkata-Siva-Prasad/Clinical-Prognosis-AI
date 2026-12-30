@@ -1,0 +1,4 @@
+experiment,dataset,test_samples,c_index,AUROC_24h,AUROC_48h,IBS,citation_faithfulness_precision,end_to_end_latency_ms,status,citation_traceability,mean_retrieval_latency_ms
+Static CoxPH,SUPPORT2,1366.0,0.8284933746,,,Not calculated,,Not measured,Implemented and evaluated,Not measured,Not measured
+Sequential LSTM,MIMIC-IV Demo,17.0,0.6296296296,Undefined: zero events,Undefined: zero events,Not calculated,,Not measured,Implemented; exploratory evaluation,Not measured,Not measured
+Multimodal Survival + RAG,Not jointly evaluated,,,,,,Pending manual verification,978.74,RAG evaluated; semantic faithfulness pending,5/5 queries (100%),1072.09

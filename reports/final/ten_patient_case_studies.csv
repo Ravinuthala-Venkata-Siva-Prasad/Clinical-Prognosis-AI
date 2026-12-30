@@ -1,0 +1,15 @@
+## Technical Documentation and Evaluation
+
+The project includes detailed technical documentation covering model architecture, datasets, preprocessing, survival analysis, model evaluation, RAG implementation, data-quality investigation, and failure-mode analysis.
+
+### Final Technical Report
+
+- [Download Technical Report (DOCX)](reports/final/Clinical_Prognosis_AI_Technical_Report.docx)
+- [Read Technical Report (Markdown)](reports/final/Clinical_Prognosis_AI_Technical_Report.md)
+
+### Evaluation Results
+
+- [SUPPORT2 Sensitivity Analysis](reports/final/support2_sensitivity_audit_results.csv)
+- [Ten Patient Case Studies](reports/final/ten_patient_case_studies.csv)
+
+**Disclaimer:** This is an educational research prototype and is not intended for clinical diagnosis or treatment decisions.

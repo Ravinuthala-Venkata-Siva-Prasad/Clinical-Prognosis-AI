@@ -1,0 +1,137 @@
+[
+  {
+    "case_id": "RAG_001",
+    "question": "What do the 2026 guidelines say about sepsis screening and early recognition?",
+    "evidence": [
+      {
+        "text": "Copyright © 2026 by the Society of Critical Care Medicine and Wolters Kluwer Health, Inc. All Rights Reserved. Special Article Critical Care Medicine www.ccmjournal.org 737 SCREENING AND EARLY MANAGEMENT Performance Improvement Programs 1. For hospitals and health systems, we “recommend” using a performance improvement program for sepsis, including sepsis screening for acutely ill, high-risk patients; standard operating procedures for treatment; and implementation of sepsis quality improvement strategies. (strong recommendation, moderate certainty evidence for screening) (strong recommendation, very low certainty evidence for standard operating procedures) (strong recommendation, moderate certainty evidence for quality improvement strategies) Remark: Performance improvement programs and quality improvement strategies may vary by setting and in accordance with a hospital/ healthcare system’s ability to implement. New (sepsis quality improvement); Carried over (performance improvement program with screening and standard operating procedures).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 13",
+        "source": "ssc_2026_page_013.txt",
+        "page": 13,
+        "rerank_score": 3.310255527496338
+      },
+      {
+        "text": "2021 SSC Guidelines recommended against qSOFA as a sole sepsis screen ing tool ( 65, 66). Since then, numerous studies have investigated its use as a screening tool, with consistent findings (67–69). Four systematic reviews and metaanalyses have reported that Early Warning Scores (EWS), including NEWS, NEWS2, MEWS, and SIRS were more sensitive for the diagnosis of sepsis than qSOFA (70–73). Similar findings have been reported in an LMIC (74). There is no ideal tool to screen for sepsis that has both high sensitivity and specificity. Screening tools should have high sensitivity to limit the number of false negative results. A large cohort study of over 221,000 patients demonstrated NEWS2 had the greatest sensitivity and specificity compared with MEWS, SIRS, and qSOFA (59). EWS were designed to identify patients at risk of clinical deterioration from a variety of causes, and as such, they perform well in assisting with the identifi cation of sepsis. Bedside clinicians need to understand the limitations of each tool.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 3.2310876846313477
+      },
+      {
+        "text": "acutely deadly, sepsis contributes to new and worsened physical, cognitive, and mental health problems in many survivors (7, 8). Early identification and treatment are critical to improving outcomes. The Surviving Sepsis Campaign (SSC) guidelines are intended to support clinicians caring for adult patients with sepsis, focusing on management in the hospital, the immediate prehospital setting, and the immediate post-hospital setting. These guidelines incorporate principles of antimicrobial stewardship through responsible antimicrobial use, proper diagnostic strategies, and de-escalation of antimicrobial therapy. The recommendations reflect evidence-based best practice, distilling a large body of research into actionable recommendations. They empower individuals and health systems to make informed choices about care and support improvements in management and outcomes of sepsis (Table 1). METHODS Details on the guidelines scope, relationship to SSC bundles, history, and sponsorship; committee selection, characteristics, and organization; conflicts of interest management; patient, intervention, comparator, outcome (PICO) question selection; outcomes prioritization;",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 1",
+        "source": "ssc_2026_page_001.txt",
+        "page": 1,
+        "rerank_score": 2.867000102996826
+      }
+    ]
+  },
+  {
+    "case_id": "RAG_002",
+    "question": "What clinical screening tools are recommended for identifying sepsis?",
+    "evidence": [
+      {
+        "text": "2021 SSC Guidelines recommended against qSOFA as a sole sepsis screen ing tool ( 65, 66). Since then, numerous studies have investigated its use as a screening tool, with consistent findings (67–69). Four systematic reviews and metaanalyses have reported that Early Warning Scores (EWS), including NEWS, NEWS2, MEWS, and SIRS were more sensitive for the diagnosis of sepsis than qSOFA (70–73). Similar findings have been reported in an LMIC (74). There is no ideal tool to screen for sepsis that has both high sensitivity and specificity. Screening tools should have high sensitivity to limit the number of false negative results. A large cohort study of over 221,000 patients demonstrated NEWS2 had the greatest sensitivity and specificity compared with MEWS, SIRS, and qSOFA (59). EWS were designed to identify patients at risk of clinical deterioration from a variety of causes, and as such, they perform well in assisting with the identifi cation of sepsis. Bedside clinicians need to understand the limitations of each tool.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 7.177128791809082
+      },
+      {
+        "text": "likely most effective when it is combined with standard hospital prenotification pathways and emergency department-based procedures to facilitate rapid evaluation, risk stratification, and treatment. The use of a prehospital screening tool is likely feasible and adaptable in all geographic settings and should be a research priority in low resource settings. Screening for Sepsis in Hospital 4. For acutely ill patients in hospital, we “recommend” using NEWS, NEW2, MEWS, or SIRS over qSOFA as a single tool to screen for sepsis. (strong recommendation, moderate certainty evidence) Revisited The Third International Consensus Conference on the Definitions of Sepsis (Sepsis-3) identified qSOFA as a predictor of death or prolonged ICU stay in patients with known or suspected infection, but no analysis had been performed at that time to support its use as a screening tool ( 1, 64). The 2021 SSC Guidelines recommended against qSOFA as a sole sepsis screen ing tool ( 65, 66). Since then, numerous studies have investigated its use as a screening tool, with consistent findings (67–69).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 6.978268146514893
+      },
+      {
+        "text": "Copyright © 2026 by the Society of Critical Care Medicine and Wolters Kluwer Health, Inc. All Rights Reserved. Special Article Critical Care Medicine www.ccmjournal.org 739 Sepsis treatment is time-sensitive, and for the onehalf of sepsis patients transported to hospitals by ambulance, the prehospital period is opportune to identify sepsis and initiate hospital notification and treatment ( 51–53). Using prehospital sepsis screen ing tools to identify patients at high risk for sepsis and sepsis-related death could shorten time to treat ment and improve clinical outcomes. Prehospital notification has improved timeliness of care in other acute care conditions, and diagnostic momentum initiated through ambulance screening and prear rival notification can improve sepsis performance (54, 55). In a scoping review and a separate systematic review of prehospital sepsis screening tools, all had moderate ability to identify patients with sepsis in the prehos pital environment (56–58).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 6.109413146972656
+      }
+    ]
+  },
+  {
+    "case_id": "RAG_003",
+    "question": "What is the role of early warning scores in sepsis detection?",
+    "evidence": [
+      {
+        "text": "(54, 55). In a scoping review and a separate systematic review of prehospital sepsis screening tools, all had moderate ability to identify patients with sepsis in the prehos pital environment (56–58). In a comparative study of 221,429 prehospital medical records that calculated the following early warning scores: National Early Warning Score (NEWS), National Early Warning Score 2 (NEWS2), Modified Early Warning Score (MEWS), systemic inflammatory response syndrome (SIRS), and quick sepsis-related organ failure assess ment (qSOFA), NEWS2 had the best absolute test performance (sensitivity 73.1%; 95% CI, 71.8–74.4%; area under receiver operating curve [AUC] 0.77; 95% CI, 0.71–0.83) of studied screening tools. However, due to the lower specificity (81.6%, 95% CI, 80.4–82.7%), high rate of false-positive screens (positive predic tive value 6.5%, 95% CI, 5.8–7.3%), and perceived difficulty of use in the prehospital environment, the panel refrained from recommending a specific screening tool (59). qSOFA score had the lowest prehospital sepsis sensitivity (23.1%, 95% CI, 21.8–24.3%) ( 59).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 4.720359802246094
+      },
+      {
+        "text": "2021 SSC Guidelines recommended against qSOFA as a sole sepsis screen ing tool ( 65, 66). Since then, numerous studies have investigated its use as a screening tool, with consistent findings (67–69). Four systematic reviews and metaanalyses have reported that Early Warning Scores (EWS), including NEWS, NEWS2, MEWS, and SIRS were more sensitive for the diagnosis of sepsis than qSOFA (70–73). Similar findings have been reported in an LMIC (74). There is no ideal tool to screen for sepsis that has both high sensitivity and specificity. Screening tools should have high sensitivity to limit the number of false negative results. A large cohort study of over 221,000 patients demonstrated NEWS2 had the greatest sensitivity and specificity compared with MEWS, SIRS, and qSOFA (59). EWS were designed to identify patients at risk of clinical deterioration from a variety of causes, and as such, they perform well in assisting with the identifi cation of sepsis. Bedside clinicians need to understand the limitations of each tool.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 3.59041428565979
+      },
+      {
+        "text": "f use in the prehospital environment, the panel refrained from recommending a specific screening tool (59). qSOFA score had the lowest prehospital sepsis sensitivity (23.1%, 95% CI, 21.8–24.3%) ( 59). These findings largely align with the test characteristics of these tools in the emergency department, suggesting that standardized screening can improve early sepsis recognition (60). Several single-center studies evaluated the impact of implementing prehospital sepsis notification on process and clinical outcomes. Three of these studies showed that time-to-treatment on sepsis quality measures or time-to-antibiotics were shorter with prehos pital sepsis notification, but only one study reported a reduction in sepsis mortality (44, 61–63). Based on available evidence, the panel determined that the balance of effects probably favors prehos pital ambulance-based sepsis screening for identifying patients with sepsis and improving the timeliness of sepsis care. Screening is likely most effective when it is combined with standard hospital prenotification pathways and emergency department-based procedures to facilitate rapid evaluation, risk stratification, and treatment.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 15",
+        "source": "ssc_2026_page_015.txt",
+        "page": 15,
+        "rerank_score": 1.2442424297332764
+      }
+    ]
+  },
+  {
+    "case_id": "RAG_004",
+    "question": "What are the recommendations for sepsis huddle protocols?",
+    "evidence": [
+      {
+        "text": "Copyright © 2026 by the Society of Critical Care Medicine and Wolters Kluwer Health, Inc. All Rights Reserved. Prescott et al 738 www.ccmjournal.org April 2026 • Volume 54 • Number 4 In conclusion, QI initiatives likely improve sepsis processes of care and may have small effects on mor tality. They are recommended as part of a systemsbased approach to improving sepsis management. Further, the integration of a performance improve ment program for sepsis, including screening of highrisk patients and standardized treatment protocols, within existing antibiotic stewardship programs can enhance overall patient outcomes and optimize anti microbial use (25). Implementation Strategies 2. For hospitals and health systems, we “suggest” using a “code sepsis” or “sepsis huddle” protocol over not using such a protocol. (conditional recommendation, low certainty evidence) Remark: “Code sepsis” or “sepsis huddle” protocols involve a multidisciplinary team huddle at bedside to discuss and expedite sepsis diagnosis and treatment following a positive sepsis screen. New “Code sepsis” is a multidisciplinary-driven process of care that aims to expedite the diagnosis and treatment of sepsis.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 14",
+        "source": "ssc_2026_page_014.txt",
+        "page": 14,
+        "rerank_score": 4.881938934326172
+      },
+      {
+        "text": "tients at risk for clinical deterioration and worse outcomes. Implementing a “code sepsis” protocol may be possible in most settings, by leveraging existing staff and ex isting rapid response systems. A recent study on sepsis management in 66 hospitals in 24 LMICs identified nearly one-third (28%) used an ICU outreach service (50), which could potentially be used for a code sepsis response team. Therefore, the panel issued a condi tional recommendation for the use of a multidiscipli nary “code sepsis” response for sepsis care. The benefit of implementing a code sepsis protocol likely varies across hospitals and health systems depending on the quality of usual care; it may provide more benefit in settings with less robust infrastructure for sepsis rec ognition and treatment, but relatively less incremental benefit in settings that already have robust systems in place to rapidly identify and treat sepsis. Screening for Sepsis En Route to Hospital 3. In acutely ill adults en route to hospital by ambulance or flight, we “suggest” using a standard sepsis screening tool over not using a screening tool. (conditional recommendation, very low certainty evidence) New",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 14",
+        "source": "ssc_2026_page_014.txt",
+        "page": 14,
+        "rerank_score": 2.880542516708374
+      },
+      {
+        "text": "acutely deadly, sepsis contributes to new and worsened physical, cognitive, and mental health problems in many survivors (7, 8). Early identification and treatment are critical to improving outcomes. The Surviving Sepsis Campaign (SSC) guidelines are intended to support clinicians caring for adult patients with sepsis, focusing on management in the hospital, the immediate prehospital setting, and the immediate post-hospital setting. These guidelines incorporate principles of antimicrobial stewardship through responsible antimicrobial use, proper diagnostic strategies, and de-escalation of antimicrobial therapy. The recommendations reflect evidence-based best practice, distilling a large body of research into actionable recommendations. They empower individuals and health systems to make informed choices about care and support improvements in management and outcomes of sepsis (Table 1). METHODS Details on the guidelines scope, relationship to SSC bundles, history, and sponsorship; committee selection, characteristics, and organization; conflicts of interest management; patient, intervention, comparator, outcome (PICO) question selection; outcomes prioritization;",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 1",
+        "source": "ssc_2026_page_001.txt",
+        "page": 1,
+        "rerank_score": 2.1722238063812256
+      }
+    ]
+  },
+  {
+    "case_id": "RAG_005",
+    "question": "What patient monitoring factors are relevant in critically ill patients?",
+    "evidence": [
+      {
+        "text": "rial catheters allow for continuous blood pres sure monitoring and frequent blood sampling, so are commonly used in critically ill patients. However, variability in use exists across ICUs ( 322, 323). Potential benefits include continuous and more accurate blood pressure monitoring, ready access to arterial blood for analyses (e.g., blood gases, lactate), and patient com fort; potential downsides include risk (e.g., infection, thrombosis), costs, and clinician time. The 2021 SSC guidelines (65, 66) suggested invasive blood pressure monitoring as soon as practical and if resources are available based on the discordance of invasive and noninvasive measurements. The panel Identified one RCT (324) in which adults admitted to the ICU were randomized in weekly blocks to restricted use or standard use of arterial catheters. However, this study was reported only in abstract form, considered a mixed population (not just sepsis), and had minimal separation in monitoring device use between groups; therefore, it was not con sidered in recommendation formulation.",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 35",
+        "source": "ssc_2026_page_035.txt",
+        "page": 35,
+        "rerank_score": 3.2194361686706543
+      },
+      {
+        "text": "usion (402). It is one of the few bedside physical examination measure that may serve as both a triage and monitoring tool for resuscitation efforts in patients with sepsis or septic shock (403, 404). Although ambient lighting, temperature, skin pigmentation, and peripheral vascular di sease must be considered during interpretation, CRT may be performed in various clinical settings ( 403, 405). Among critically ill patients, abnormal or prolonged CRT is associated with increased mortality, similar to other resuscitation targets such as lactate and MAP (406). However, MAP and lactate do not always cor relate with CRT for patients in shock, suggesting that CRT provides distinct hemodynamic information during resuscitation (407, 408). In contrast to lactate, CRT can change quickly (e.g., within 10 min), allowing for more timely assessment of response to resuscitative interventions such as a fluid challenge or vasopressor administration (409).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 40",
+        "source": "ssc_2026_page_040.txt",
+        "page": 40,
+        "rerank_score": 2.3413949012756348
+      },
+      {
+        "text": "Copyright © 2026 by the Society of Critical Care Medicine and Wolters Kluwer Health, Inc. All Rights Reserved. Special Article Critical Care Medicine www.ccmjournal.org 759 summarize the hemodynamic monitoring and resuscitation interventions most often used in clinical practice. Blood Pressure Monitoring 42. For adults with septic shock, we “suggest” using either invasive or noninvasive blood pressure monitoring. (conditional recommendation; very low certainty evidence) Remark: Invasive blood pressure monitoring is advised in patients with shock who: require intermediate-to-high dose vasopressors, escalating doses of vasopressor, or multiple vasopressors; are receiving frequent arterial blood sampling; or have noninvasive blood pressure measurements which are inconsistent on repeated assessments. Revisited Arterial catheters allow for continuous blood pres sure monitoring and frequent blood sampling, so are commonly used in critically ill patients. However, variability in use exists across ICUs ( 322, 323).",
+        "citation": "Surviving Sepsis Campaign 2026, PDF page 35",
+        "source": "ssc_2026_page_035.txt",
+        "page": 35,
+        "rerank_score": 1.9805949926376343
+      }
+    ]
+  }
+]
